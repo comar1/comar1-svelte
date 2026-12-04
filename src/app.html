@@ -6,6 +6,12 @@
 		<link rel="icon" href="%sveltekit.assets%/favicon.png" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<meta property="og:image" content="" />
+		<script>
+			try {
+				var storedTheme = localStorage.getItem('comar-site-theme');
+				if (storedTheme) document.documentElement.setAttribute('data-theme', storedTheme);
+			} catch (e) {}
+		</script>
 
 		%sveltekit.head%
 	</head>

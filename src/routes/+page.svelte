@@ -1,23 +1,30 @@
 <script lang="ts">
 
 	import '../app.css';
+	import { version } from '$lib/stores/ui.js';
 	import Landing from './landing.svelte';
 	import Content from './content.svelte';
 	import Tools from './tools.svelte';
 	import Projects from './projects.svelte';
-	import WorkingOn from './workingon.svelte';
 	import Contact from './contact/+page.svelte';
+	import V2 from './v2/V2.svelte';
+	import VersionToggle from './VersionToggle.svelte';
 
 </script>
 
-<div class=" background text-white mx-auto h-full flex flex-col md:flex-row relative">
-	<Landing></Landing>
-	<Content></Content>
-</div>
-<Tools />
-<Projects />
-<!-- <WorkingOn /> -->
-<Contact /> 
+<VersionToggle />
+
+{#if $version === 'v1'}
+	<div class=" background text-white mx-auto h-full flex flex-col md:flex-row relative">
+		<Landing></Landing>
+		<Content></Content>
+	</div>
+	<Tools />
+	<Projects />
+	<Contact />
+{:else}
+	<V2 />
+{/if}
 
 <style lang="postcss">
 	.background {
